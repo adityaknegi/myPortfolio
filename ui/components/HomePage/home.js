@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { motion } from "framer-motion";
 import { SOCIAL_LINKS, TECH_STACK } from "@/utils/constants";
 
@@ -25,95 +24,117 @@ const KaggleIcon = () => (
 
 const iconMap = { github: GitHubIcon, linkedin: LinkedInIcon, kaggle: KaggleIcon };
 
+const container = {
+  hidden: { opacity: 0 },
+  show: { opacity: 1, transition: { staggerChildren: 0.08, delayChildren: 0.15 } },
+};
+
+const item = {
+  hidden: { opacity: 0, y: 20 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } },
+};
+
 export default function Hero({ sectionRef }) {
-  const container = {
-    hidden: { opacity: 0 },
-    show: { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 0.2 } },
-  };
-
-  const item = {
-    hidden: { opacity: 0, y: 16 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } },
-  };
-
   return (
     <section
       id="home"
       ref={sectionRef}
-      className="min-h-screen flex items-center px-6 pt-20"
+      className="min-h-screen flex items-center px-6 md:px-10 pt-16"
     >
-      <div className="max-w-5xl mx-auto w-full">
-        <div className="grid md:grid-cols-[1fr_280px] gap-12 md:gap-20 items-center">
+      <div className="max-w-5xl mx-auto w-full py-24 md:py-0">
+        <div className="grid md:grid-cols-[1fr_260px] gap-16 md:gap-24 items-center">
+
           {/* Left: Text */}
-          <motion.div
-            variants={container}
-            initial="hidden"
-            animate="show"
-          >
-            <motion.p variants={item} className="font-mono text-emerald-400 text-sm mb-4">
-              Hi, I'm
-            </motion.p>
+          <motion.div variants={container} initial="hidden" animate="show">
 
-            <motion.h1
-              variants={item}
-              className="text-5xl md:text-7xl font-bold text-white leading-tight tracking-tight"
-            >
-              Aditya Kumar
-            </motion.h1>
-
-            <motion.h2
-              variants={item}
-              className="text-2xl md:text-3xl font-semibold text-[#555] mt-3 leading-snug"
-            >
-              Senior Full Stack Developer
-            </motion.h2>
-
+            {/* Label */}
             <motion.p
               variants={item}
-              className="text-[#888] text-base md:text-lg mt-6 leading-relaxed max-w-lg"
+              className="font-mono text-xs tracking-[0.18em] uppercase mb-8"
+              style={{ color: 'var(--accent)' }}
             >
-              Backend-focused engineer with 5+ years shipping production software.
-              Currently freelancing — building SaaS products for international clients.
-              Also open to full-time roles.
+              Backend · Full Stack · Freelance
             </motion.p>
 
-            <motion.div
+            {/* Name */}
+            <motion.h1
               variants={item}
-              className="mt-4 flex flex-wrap gap-2"
+              className="font-syne font-extrabold leading-[0.92] tracking-tight mb-5"
+              style={{
+                color: 'var(--text-primary)',
+                fontSize: 'clamp(3rem, 9vw, 6.5rem)',
+              }}
             >
+              Aditya
+              <br />
+              Kumar
+            </motion.h1>
+
+            {/* Role */}
+            <motion.p
+              variants={item}
+              className="font-syne font-medium text-xl md:text-2xl leading-snug mb-8"
+              style={{ color: 'var(--text-secondary)' }}
+            >
+              Senior Full Stack Developer
+            </motion.p>
+
+            {/* Bio */}
+            <motion.p
+              variants={item}
+              className="text-base leading-relaxed max-w-md mb-8"
+              style={{ color: 'var(--text-secondary)' }}
+            >
+              5+ years shipping production software. Currently freelancing —
+              building SaaS products for international clients. Open to full-time roles.
+            </motion.p>
+
+            {/* Tech stack */}
+            <motion.div variants={item} className="flex flex-wrap gap-2 mb-10">
               {TECH_STACK.slice(0, 6).map((t) => (
                 <span
                   key={t}
-                  className="font-mono text-xs text-[#555] border border-[#222] px-2 py-1 rounded"
+                  className="font-mono text-xs px-3 py-1 rounded-full border"
+                  style={{
+                    color: 'var(--text-muted)',
+                    borderColor: 'var(--border)',
+                  }}
                 >
                   {t}
                 </span>
               ))}
-              <span className="font-mono text-xs text-[#3a3a3a] px-2 py-1">+more</span>
+              <span
+                className="font-mono text-xs px-3 py-1"
+                style={{ color: 'var(--text-muted)' }}
+              >
+                +more
+              </span>
             </motion.div>
 
-            <motion.div
-              variants={item}
-              className="flex flex-col sm:flex-row gap-3 mt-10"
-            >
-              <Link
+            {/* CTAs */}
+            <motion.div variants={item} className="flex flex-col sm:flex-row gap-3 mb-10">
+              <a
                 href="#contact"
-                className="inline-flex items-center justify-center px-6 py-3 bg-emerald-500 hover:bg-emerald-400 text-black font-semibold text-sm rounded transition-all duration-200"
+                className="inline-flex items-center justify-center px-6 py-3 rounded-lg text-sm font-semibold text-white transition-opacity hover:opacity-85"
+                style={{ background: 'var(--accent)', textDecoration: 'none' }}
               >
                 Hire me
-              </Link>
-              <Link
+              </a>
+              <a
                 href="#work"
-                className="inline-flex items-center justify-center px-6 py-3 border border-[#333] text-[#aaa] hover:border-[#555] hover:text-white text-sm rounded transition-all duration-200"
+                className="inline-flex items-center justify-center px-6 py-3 rounded-lg border text-sm transition-all duration-200"
+                style={{
+                  borderColor: 'var(--border)',
+                  color: 'var(--text-secondary)',
+                  textDecoration: 'none',
+                }}
               >
                 See my work
-              </Link>
+              </a>
             </motion.div>
 
-            <motion.div
-              variants={item}
-              className="flex items-center gap-5 mt-10"
-            >
+            {/* Socials */}
+            <motion.div variants={item} className="flex items-center gap-5">
               {SOCIAL_LINKS.map((link) => {
                 const Icon = iconMap[link.icon];
                 return (
@@ -122,7 +143,10 @@ export default function Hero({ sectionRef }) {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#555] hover:text-emerald-400 transition-colors duration-200"
+                    className="transition-colors duration-200"
+                    style={{ color: 'var(--text-muted)' }}
+                    onMouseEnter={e => e.currentTarget.style.color = 'var(--accent)'}
+                    onMouseLeave={e => e.currentTarget.style.color = 'var(--text-muted)'}
                     aria-label={link.label}
                   >
                     {Icon && <Icon />}
@@ -134,26 +158,48 @@ export default function Hero({ sectionRef }) {
 
           {/* Right: Photo */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
+            initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.3, ease: 'easeOut' }}
-            className="hidden md:block"
+            transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="hidden md:flex items-start justify-center pt-2"
           >
-            <div className="relative">
-              <div className="w-full aspect-square rounded-2xl overflow-hidden border border-[#1a1a1a] bg-[#111]">
+            <div className="relative w-[300px]">
+              {/* Accent ring behind */}
+              <div
+                className="absolute inset-0 rounded-3xl scale-105 -z-10 blur-xl opacity-20"
+                style={{ background: 'var(--accent)' }}
+              />
+              {/* Image */}
+              <div
+                className="w-full aspect-[4/5] rounded-2xl overflow-hidden"
+                style={{ border: '1px solid var(--border)' }}
+              >
                 <Image
                   src="/images/aditya-img-1.png"
                   alt="Aditya Kumar"
-                  width={280}
-                  height={280}
-                  className="w-full h-full object-cover object-top grayscale hover:grayscale-0 transition-all duration-500"
+                  width={300}
+                  height={375}
+                  className="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-105"
                   priority
                 />
               </div>
-              {/* Accent decoration */}
-              <div className="absolute -bottom-3 -right-3 w-full h-full border border-emerald-400/20 rounded-2xl -z-10" />
+              {/* Floating badge */}
+              <div
+                className="absolute -bottom-4 -left-4 px-4 py-2.5 rounded-xl border shadow-lg"
+                style={{
+                  background: 'var(--bg-surface)',
+                  borderColor: 'var(--border)',
+                }}
+              >
+                <p className="font-mono text-xs" style={{ color: 'var(--text-muted)' }}>Available for work</p>
+                <div className="flex items-center gap-1.5 mt-0.5">
+                  <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: 'var(--accent)' }} />
+                  <p className="text-xs font-medium" style={{ color: 'var(--text-primary)' }}>Open to offers</p>
+                </div>
+              </div>
             </div>
           </motion.div>
+
         </div>
       </div>
     </section>

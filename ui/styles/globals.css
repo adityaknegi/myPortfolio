@@ -1,58 +1,77 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..600;1,14..32,300..400&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@config "../tailwind.config.js";
 
-* {
-  box-sizing: border-box;
+/* ── Design tokens ────────────────────────────── */
+:root {
+  --bg:             #fafafa;
+  --bg-surface:     #ffffff;
+  --bg-subtle:      #f4f4f5;
+  --text-primary:   #0f0f0f;
+  --text-secondary: #52525b;
+  --text-muted:     #a1a1aa;
+  --border:         #e4e4e7;
+  --border-subtle:  #f0f0f0;
+  --accent:         #6366f1;
+  --accent-faint:   rgba(99, 102, 241, 0.08);
 }
 
-html {
-  scroll-behavior: smooth;
+.dark {
+  --bg:             #080808;
+  --bg-surface:     #111111;
+  --bg-subtle:      #161616;
+  --text-primary:   #f0f0f0;
+  --text-secondary: #a0a0a0;
+  --text-muted:     #444444;
+  --border:         #1e1e1e;
+  --border-subtle:  #131313;
+  --accent:         #818cf8;
+  --accent-faint:   rgba(129, 140, 248, 0.08);
 }
+
+/* ── Base ─────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
 
 body {
-  font-family: 'Inter', sans-serif;
-  margin: 0;
-  padding: 0;
-  background-color: #0a0a0a;
-  color: #e5e5e5;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  background-color: var(--bg);
+  color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-::selection {
-  background: #10b981;
-  color: #0a0a0a;
-}
+/* ── Scrollbar ────────────────────────────────── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 
-::-webkit-scrollbar {
-  width: 4px;
-}
+::selection { background: var(--accent); color: #ffffff; }
 
-::-webkit-scrollbar-track {
-  background: #111;
-}
+/* ── Utilities ────────────────────────────────── */
+.font-display { font-family: 'Syne', sans-serif; }
+.font-mono    { font-family: 'JetBrains Mono', monospace; }
 
-::-webkit-scrollbar-thumb {
-  background: #333;
-  border-radius: 2px;
-}
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #10b981;
-}
-
-.font-mono {
-  font-family: 'JetBrains Mono', monospace;
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+/* ── Print / PDF ──────────────────────────────── */
+@media print {
+  body > * { display: none !important; }
+  #resume-content {
+    display: block !important;
+    position: fixed !important;
+    inset: 0 !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+  .no-print { display: none !important; }
 }

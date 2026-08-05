@@ -7,8 +7,11 @@ import About from "@/components/HomePage/AboutMe";
 import Work from "@/components/HomePage/Journey";
 import Contact from "@/components/HomePage/Contact";
 import Footer from "@/components/Footer/Footer";
+import ResumeModal from "@/components/common/ResumeModal";
 
 export default function IndexPage() {
+  const [resumeOpen, setResumeOpen] = useState(false);
+
   const sectionRefs = {
     home: useRef(null),
     about: useRef(null),
@@ -24,8 +27,8 @@ export default function IndexPage() {
   }, []);
 
   return (
-    <div className="bg-[#0a0a0a] min-h-screen">
-      <Header sectionRefs={sectionRefs} />
+    <div className="min-h-screen" style={{ background: 'var(--bg)', color: 'var(--text-primary)' }}>
+      <Header sectionRefs={sectionRefs} onResumeClick={() => setResumeOpen(true)} />
       <main>
         <Hero sectionRef={sectionRefs.home} />
         <About sectionRef={sectionRefs.about} />
@@ -33,6 +36,7 @@ export default function IndexPage() {
         <Contact sectionRef={sectionRefs.contact} />
       </main>
       <Footer />
+      <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
     </div>
   );
 }
