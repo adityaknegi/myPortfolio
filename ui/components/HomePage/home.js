@@ -53,7 +53,7 @@ export default function Hero({ sectionRef }) {
               className="font-mono text-xs tracking-[0.18em] uppercase mb-8"
               style={{ color: 'var(--accent)' }}
             >
-              Backend · Full Stack · Freelance
+              Backend · Full Stack
             </motion.p>
 
             {/* Name */}

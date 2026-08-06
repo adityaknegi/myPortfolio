@@ -3,10 +3,12 @@
     "version": "0.1.0",
     "private": true,
     "scripts": {
-        "dev": "env-cmd -f ./env/.env.development next dev -p 3000",
-        "debug": "env-cmd -f ./env/.env.development NODE_OPTIONS='--inspect' next dev -p 4200",
+        "dev": "env-cmd -f ./env/.env.development next dev",
+        "dev:port": "env-cmd -f ./env/.env.development next dev -p",
+        "debug": "env-cmd -f ./env/.env.development NODE_OPTIONS='--inspect' next dev",
         "build": "next build",
-        "start": "next start -p 14025",
+        "start": "next start",
+        "start:port": "next start -p",
         "build:qa": "env-cmd -f ./env/.env.qa next build"
     },
     "dependencies": {
@@ -14,6 +16,7 @@
         "@emotion/styled": "^11.14.1",
         "@mui/icons-material": "^9.3.0",
         "@mui/material": "^9.3.0",
+        "@supabase/supabase-js": "^2.112.1",
         "autoprefixer": "^10.5.4",
         "axios": "^1.19.0",
         "env-cmd": "^11.0.0",
