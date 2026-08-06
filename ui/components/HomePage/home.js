@@ -76,7 +76,7 @@ export default function Hero({ sectionRef }) {
               className="font-syne font-medium text-xl md:text-2xl leading-snug mb-8"
               style={{ color: 'var(--text-secondary)' }}
             >
-              Senior Full Stack Developer
+              Senior Software Engineer
             </motion.p>
 
             {/* Bio */}
@@ -85,8 +85,7 @@ export default function Hero({ sectionRef }) {
               className="text-base leading-relaxed max-w-md mb-8"
               style={{ color: 'var(--text-secondary)' }}
             >
-              5+ years shipping production software. Currently freelancing —
-              building SaaS products for international clients. Open to full-time roles.
+              Building SaaS products and helping businesses scale. Looking for exciting full-time opportunities to work on challenging problems.
             </motion.p>
 
             {/* Tech stack */}

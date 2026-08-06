@@ -106,7 +106,7 @@ export const RESUME_DATA = {
     {
       role: 'Senior Full Stack Developer',
       company: 'UniqueSide.io',
-      location: 'Remote, Singapore-based agency',
+      location: 'Remote',
       period: 'Jun 2024 – Present',
       points: [
         'Own client projects end to end: requirements, feasibility, timelines, tech stack, MVP build, deployment, and ongoing maintenance.',

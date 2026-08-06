@@ -62,14 +62,10 @@ export default function About({ sectionRef }) {
               but my core strength is in the server side.
             </p>
             <p className="text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              Currently freelancing — helping startups and businesses ship reliable
-              software fast. I also build my own products; a handful have reached
-              paying users. Open to full-time roles where I can own large technical
-              problems end-to-end.
+              Helping startups and businesses ship reliable software fast. I also build my own products; a handful have reached paying users. Actively seeking full-time opportunities where I can own large technical problems end-to-end.
             </p>
             <p className="text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              When I'm not building software, I'm hiking or competing in ML challenges
-              on Kaggle — where I've earned two silver medals.
+              When I'm not building software, I enjoy hiking and exploring new technologies.
             </p>
 
             {/* Stack */}

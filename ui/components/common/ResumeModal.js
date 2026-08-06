@@ -90,7 +90,7 @@ export default function ResumeModal({ open, onClose }) {
                     {RESUME_DATA.name}
                   </h1>
                   <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.9rem', color: '#6366f1', fontWeight: 500, marginTop: '6px' }}>
-                    Senior Full Stack &amp; AI Engineer
+                    Senior Software Engineer
                   </p>
 
                   <div className="flex flex-wrap gap-x-5 gap-y-1 mt-4">

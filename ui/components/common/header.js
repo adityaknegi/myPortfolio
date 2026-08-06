@@ -80,10 +80,16 @@ export default function Header({ sectionRefs, onResumeClick }) {
         {/* Logo */}
         <a
           href="#home"
-          className="font-syne font-bold text-base tracking-tight transition-opacity hover:opacity-70"
+          className="font-syne font-extrabold text-lg tracking-tight transition-all duration-200 hover:scale-105 relative group"
           style={{ color: 'var(--text-primary)', textDecoration: 'none' }}
         >
-          AK
+          <span className="relative">
+            AK
+            <span
+              className="absolute -bottom-0.5 left-0 h-0.5 w-0 group-hover:w-full transition-all duration-300"
+              style={{ background: 'var(--accent)' }}
+            />
+          </span>
         </a>
 
         {/* Desktop Nav */}
