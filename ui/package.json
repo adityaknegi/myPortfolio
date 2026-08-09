@@ -16,6 +16,8 @@
         "@emotion/styled": "^11.14.1",
         "@mui/icons-material": "^9.3.0",
         "@mui/material": "^9.3.0",
+        "@react-three/drei": "^10.7.8",
+        "@react-three/fiber": "^9.7.0",
         "@supabase/supabase-js": "^2.112.1",
         "autoprefixer": "^10.5.4",
         "axios": "^1.19.0",
@@ -29,7 +31,8 @@
         "next-i18next": "^16.0.10",
         "react": "^19.2.8",
         "react-dom": "^19.2.8",
-        "react-i18next": "^17.0.11"
+        "react-i18next": "^17.0.11",
+        "three": "^0.185.1"
     },
     "devDependencies": {
         "@tailwindcss/postcss": "^4.3.3",
