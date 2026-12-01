@@ -204,7 +204,7 @@ export default function Hero({ sectionRef }) {
           style={{ borderTop: '1px solid var(--border)' }}
         >
           {HERO_STATS.map((stat) => (
-            <div key={stat.value} className="flex flex-col-reverse gap-1">
+            <div key={stat.value} className="flex flex-col-reverse justify-end gap-1">
               <dt className="text-sm leading-snug" style={{ color: 'var(--text-secondary)' }}>{stat.label}</dt>
               <dd className="font-syne font-bold text-2xl md:text-[28px] leading-tight m-0" style={{ color: 'var(--text-primary)' }}>{stat.value}</dd>
             </div>

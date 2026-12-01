@@ -52,8 +52,8 @@ export const TECH_STACK = [
 
 export const HERO_STATS = [
   { value: '5+ years', label: 'building production systems' },
-  { value: 'Multiple products', label: 'shipped for clients since 2024' },
-  { value: '2 silver medals', label: 'on Kaggle, top 3% in both' },
+  { value: 'Multiple', label: 'client products shipped since 2024' },
+  { value: '2 silver', label: 'Kaggle medals, top 3% in both' },
   { value: '24 hours', label: 'typical reply time' },
 ];
 

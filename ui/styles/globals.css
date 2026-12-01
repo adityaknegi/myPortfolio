@@ -1,5 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..600;1,14..32,300..400&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
-
+/* Web fonts (Inter, Syne, JetBrains Mono) are loaded from app/layout.js. */
 @import "tailwindcss";
 @config "../tailwind.config.js";
 

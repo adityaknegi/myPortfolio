@@ -29,7 +29,6 @@ export default function Work({ sectionRef }) {
       ref={sectionRef}
       className="py-28 md:py-36 px-6 md:px-10"
       style={{
-        background: 'var(--bg-subtle)',
         borderTop: '1px solid var(--border-subtle)',
         borderBottom: '1px solid var(--border-subtle)',
       }}
@@ -163,7 +162,7 @@ export default function Work({ sectionRef }) {
               <p className="text-[15px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                 {project.description}
               </p>
-              <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+              <div className="mt-auto min-h-11 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
                 <span className="font-mono text-[13px]" style={{ color: 'var(--text-muted)' }}>
                   {project.tech.join(' · ')}
                 </span>
