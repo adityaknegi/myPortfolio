@@ -10,10 +10,12 @@
   --bg-subtle:      #f4f4f5;
   --text-primary:   #0f0f0f;
   --text-secondary: #52525b;
-  --text-muted:     #a1a1aa;
+  --text-muted:     #6b6b74;
   --border:         #e4e4e7;
   --border-subtle:  #f0f0f0;
   --accent:         #6366f1;
+  --on-accent:      #ffffff;
+  --status:         #16a34a;
   --accent-faint:   rgba(99, 102, 241, 0.08);
 }
 
@@ -23,10 +25,12 @@
   --bg-subtle:      #161616;
   --text-primary:   #f0f0f0;
   --text-secondary: #a0a0a0;
-  --text-muted:     #444444;
+  --text-muted:     #8a8a93;
   --border:         #1e1e1e;
   --border-subtle:  #131313;
   --accent:         #818cf8;
+  --on-accent:      #080808;
+  --status:         #4ade80;
   --accent-faint:   rgba(129, 140, 248, 0.08);
 }
 

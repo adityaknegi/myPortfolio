@@ -5,7 +5,6 @@ import Header from "@/components/common/header";
 import Hero from "@/components/HomePage/home";
 import About from "@/components/HomePage/AboutMe";
 import Work from "@/components/HomePage/Journey";
-import Experiments from "@/components/HomePage/Experiments";
 import Contact from "@/components/HomePage/Contact";
 import Footer from "@/components/Footer/Footer";
 import ResumeModal from "@/components/common/ResumeModal";
@@ -17,7 +16,6 @@ export default function IndexPage() {
     home: useRef(null),
     about: useRef(null),
     work: useRef(null),
-    experiments: useRef(null),
     contact: useRef(null),
   };
 
@@ -35,7 +33,6 @@ export default function IndexPage() {
         <Hero sectionRef={sectionRefs.home} />
         <About sectionRef={sectionRefs.about} />
         <Work sectionRef={sectionRefs.work} />
-        <Experiments sectionRef={sectionRefs.experiments} />
         <Contact sectionRef={sectionRefs.contact} />
       </main>
       <Footer />

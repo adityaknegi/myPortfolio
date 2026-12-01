@@ -5,16 +5,16 @@ import { TECH_STACK } from "@/utils/constants";
 
 const SERVICES = [
   {
-    title: "API & Backend",
-    desc: "REST & GraphQL APIs, microservices architecture, auth systems, and database design that scales.",
+    title: "Backend & APIs",
+    desc: "Node.js, Express.js and Django services, REST API design, background jobs and pipelines, and PostgreSQL schema design and query optimisation.",
   },
   {
-    title: "Full Stack",
-    desc: "End-to-end web applications with React/Next.js frontends backed by robust server-side logic.",
+    title: "AI & LLM integrations",
+    desc: "LLM integrations with OpenAI APIs, AI agent workflows, AI voice generation with ElevenLabs, and prompt design.",
   },
   {
-    title: "Data & ML",
-    desc: "Pipeline design, model deployment, and data engineering for analytics-heavy products.",
+    title: "Full stack & deployment",
+    desc: "Next.js and React frontends, deployed and maintained on AWS, Render and Supabase with Docker and CI/CD.",
   },
 ];
 
@@ -56,13 +56,10 @@ export default function About({ sectionRef }) {
           {/* Left: Bio + Stack */}
           <motion.div {...fadeUp(0.1)} className="space-y-5">
             <p className="text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              I'm a backend-focused engineer with 5+ years of experience building
-              production-grade systems. I've worked across the full stack —
-              from Django APIs and Node.js services to React/Next.js frontends —
-              but my core strength is in the server side.
+              I'm a software engineer with 5+ years of experience building SaaS products and AI applications, focused on backend systems in TypeScript, Node.js, Python, and PostgreSQL. I've worked across the full stack, but my core strength is the server side.
             </p>
             <p className="text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              Since 2024 I've been freelancing for startups and founders, owning projects end to end: requirements, architecture, build, deploy, and maintenance. I also build my own products; a handful have reached paying users.
+              I take products end to end: breaking down requirements, designing APIs and database schemas, integrating LLMs and AI agent workflows, and deploying and maintaining systems on AWS, Render, and Supabase. I also build my own products; a handful have reached paying users.
             </p>
             <p className="text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
               When I'm not building software, I enjoy hiking and exploring new technologies.
@@ -88,40 +85,45 @@ export default function About({ sectionRef }) {
                 ))}
               </div>
             </div>
+
+            {/* Education */}
+            <div className="pt-4">
+              <p
+                className="font-mono text-xs tracking-[0.15em] uppercase mb-3"
+                style={{ color: 'var(--text-muted)' }}
+              >
+                Education
+              </p>
+              <p className="text-[15px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                B.Tech, Computer Science and Engineering · National Institute of Technology, Karnataka · 2013 – 2017
+              </p>
+            </div>
           </motion.div>
 
           {/* Right: Services */}
-          <div className="space-y-4">
+          <div style={{ borderBottom: '1px solid var(--border)' }}>
             {SERVICES.map((s, i) => (
               <motion.div
                 key={s.title}
                 {...fadeUp(0.1 + i * 0.08)}
-                className="group p-6 rounded-xl border transition-all duration-300"
-                style={{ borderColor: 'var(--border)', background: 'var(--bg-surface)' }}
-                onMouseEnter={e => {
-                  e.currentTarget.style.borderColor = 'var(--accent)';
-                  e.currentTarget.style.background = 'var(--bg-subtle)';
-                }}
-                onMouseLeave={e => {
-                  e.currentTarget.style.borderColor = 'var(--border)';
-                  e.currentTarget.style.background = 'var(--bg-surface)';
-                }}
+                className="py-6"
+                style={{ borderTop: '1px solid var(--border)' }}
               >
-                <div className="flex items-start gap-4">
+                <div className="flex items-start gap-6">
                   <span
-                    className="font-mono text-xs mt-0.5 shrink-0 tabular-nums"
+                    className="font-mono text-[13px] mt-1 shrink-0 tabular-nums"
                     style={{ color: 'var(--accent)' }}
                   >
                     0{i + 1}
                   </span>
                   <div>
                     <h3
-                      className="font-syne font-semibold text-sm mb-2"
+                      className="font-syne font-semibold text-xl mb-1.5"
                       style={{ color: 'var(--text-primary)' }}
                     >
                       {s.title}
                     </h3>
-                    <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                    <p className="text-[15px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                       {s.desc}
                     </p>
                   </div>

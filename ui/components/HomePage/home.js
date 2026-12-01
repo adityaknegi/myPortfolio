@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { SOCIAL_LINKS, TECH_STACK } from "@/utils/constants";
+import { HERO_STATS, SOCIAL_LINKS, TECH_STACK } from "@/utils/constants";
 
 const GitHubIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
@@ -41,7 +41,7 @@ export default function Hero({ sectionRef }) {
       ref={sectionRef}
       className="min-h-screen flex items-center px-6 md:px-10 pt-16"
     >
-      <div className="max-w-5xl mx-auto w-full py-24 md:py-0">
+      <div className="max-w-5xl mx-auto w-full py-24">
         <div className="grid md:grid-cols-[1fr_260px] gap-16 md:gap-24 items-center">
 
           {/* Left: Text */}
@@ -59,10 +59,10 @@ export default function Hero({ sectionRef }) {
             {/* Name */}
             <motion.h1
               variants={item}
-              className="font-syne font-extrabold leading-[0.92] tracking-tight mb-5"
+              className="font-syne font-extrabold leading-none tracking-tight mb-4"
               style={{
                 color: 'var(--text-primary)',
-                fontSize: 'clamp(3rem, 9vw, 6.5rem)',
+                fontSize: 'clamp(2.5rem, 5vw, 4rem)',
               }}
             >
               Aditya
@@ -73,19 +73,19 @@ export default function Hero({ sectionRef }) {
             {/* Role */}
             <motion.p
               variants={item}
-              className="font-syne font-medium text-xl md:text-2xl leading-snug mb-8"
+              className="font-syne font-medium text-lg md:text-xl leading-snug mb-8"
               style={{ color: 'var(--text-secondary)' }}
             >
-              Senior Software Engineer
+              Senior Full Stack Developer at UniqueSide.io
             </motion.p>
 
             {/* Bio */}
             <motion.p
               variants={item}
-              className="text-base leading-relaxed max-w-md mb-8"
+              className="text-lg leading-relaxed max-w-xl mb-8"
               style={{ color: 'var(--text-secondary)' }}
             >
-              Freelance backend and full-stack engineer. I build and ship SaaS products end to end for startups and founders, from API design to production.
+              Backend-focused software engineer. I build SaaS products and AI applications end to end, from API design and database schema to production.
             </motion.p>
 
             {/* Tech stack */}
@@ -114,17 +114,17 @@ export default function Hero({ sectionRef }) {
             <motion.div variants={item} className="flex flex-col sm:flex-row gap-3 mb-10">
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center px-6 py-3 rounded-lg text-sm font-semibold text-white transition-opacity hover:opacity-85"
-                style={{ background: 'var(--accent)', textDecoration: 'none' }}
+                className="inline-flex items-center justify-center min-h-12 px-6 rounded-lg text-[15px] font-semibold transition-opacity hover:opacity-85"
+                style={{ background: 'var(--accent)', color: 'var(--on-accent)', textDecoration: 'none' }}
               >
                 Hire me
               </a>
               <a
                 href="#work"
-                className="inline-flex items-center justify-center px-6 py-3 rounded-lg border text-sm transition-all duration-200"
+                className="inline-flex items-center justify-center min-h-12 px-6 rounded-lg border text-[15px] font-medium transition-all duration-200"
                 style={{
                   borderColor: 'var(--border)',
-                  color: 'var(--text-secondary)',
+                  color: 'var(--text-primary)',
                   textDecoration: 'none',
                 }}
               >
@@ -163,43 +163,53 @@ export default function Hero({ sectionRef }) {
             className="hidden md:flex items-start justify-center pt-2"
           >
             <div className="relative w-[300px]">
-              {/* Accent ring behind */}
-              <div
-                className="absolute inset-0 rounded-3xl scale-105 -z-10 blur-xl opacity-20"
-                style={{ background: 'var(--accent)' }}
-              />
               {/* Image */}
               <div
-                className="w-full aspect-[4/5] rounded-2xl overflow-hidden"
-                style={{ border: '1px solid var(--border)' }}
+                className="w-full aspect-square rounded-2xl overflow-hidden"
+                style={{ border: '1px solid var(--border)', background: '#e9e9ec' }}
               >
                 <Image
                   src="/images/aditya-img-1.png"
                   alt="Aditya Kumar"
                   width={300}
-                  height={375}
+                  height={300}
                   className="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-105"
                   priority
                 />
               </div>
               {/* Floating badge */}
               <div
-                className="absolute -bottom-4 -left-4 px-4 py-2.5 rounded-xl border shadow-lg"
+                className="mt-4 px-4 py-3 rounded-xl border"
                 style={{
                   background: 'var(--bg-surface)',
                   borderColor: 'var(--border)',
                 }}
               >
-                <p className="font-mono text-xs" style={{ color: 'var(--text-muted)' }}>Availability</p>
-                <div className="flex items-center gap-1.5 mt-0.5">
-                  <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: 'var(--accent)' }} />
-                  <p className="text-xs font-medium" style={{ color: 'var(--text-primary)' }}>Open to freelance work</p>
+                <div className="flex items-center gap-2.5">
+                  <span aria-hidden="true" className="w-2 h-2 rounded-full shrink-0" style={{ background: 'var(--status)' }} />
+                  <p className="text-sm" style={{ color: 'var(--text-primary)' }}>Open to work</p>
                 </div>
               </div>
             </div>
           </motion.div>
 
         </div>
+
+        {/* At a glance */}
+        <motion.dl
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="grid grid-cols-2 md:grid-cols-4 gap-x-10 gap-y-8 mt-16 md:mt-20 pt-9"
+          style={{ borderTop: '1px solid var(--border)' }}
+        >
+          {HERO_STATS.map((stat) => (
+            <div key={stat.value} className="flex flex-col-reverse gap-1">
+              <dt className="text-sm leading-snug" style={{ color: 'var(--text-secondary)' }}>{stat.label}</dt>
+              <dd className="font-syne font-bold text-2xl md:text-[28px] leading-tight m-0" style={{ color: 'var(--text-primary)' }}>{stat.value}</dd>
+            </div>
+          ))}
+        </motion.dl>
       </div>
     </section>
   );

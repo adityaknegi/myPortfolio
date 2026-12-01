@@ -2,11 +2,10 @@ export const NAV_LINKS = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
   { label: 'Work', href: '#work' },
-  { label: 'Experiments', href: '#experiments' },
   { label: 'Contact', href: '#contact' },
 ];
 
-// Interactive side projects that live on their own routes.
+// Interactive side projects that live on their own routes (no longer listed on the home page).
 export const EXPERIMENTS = [
   {
     title: 'Looking at the sky',
@@ -44,20 +43,50 @@ export const SOCIAL_LINKS = [
   { label: 'Kaggle', href: 'https://www.kaggle.com/negi009', icon: 'kaggle' },
 ];
 
+// The first six are shown in the hero; the full list is shown in About.
 export const TECH_STACK = [
   'TypeScript', 'Node.js', 'Python', 'PostgreSQL',
   'Next.js', 'Django', 'AWS', 'Docker', 'LLMs', 'Supabase',
+  'JavaScript', 'Express.js', 'React', 'Render',
 ];
 
-export const WORK_ITEMS = [
+export const HERO_STATS = [
+  { value: '5+ years', label: 'building production systems' },
+  { value: 'Multiple products', label: 'shipped for clients since 2024' },
+  { value: '2 silver medals', label: 'on Kaggle, top 3% in both' },
+  { value: '24 hours', label: 'typical reply time' },
+];
+
+export const CURRENT_PROJECT = {
+  name: 'MarketingWhere',
+  href: 'https://marketingwhere.com/',
+  linkLabel: 'marketingwhere.com',
+  description:
+    "A marketing tool for founders and indie hackers. Paste your URL and it finds the subreddits, Facebook groups, YouTube creators and search terms that fit your product, then gives you a weekly ranked list of actions with drafts you approve. I'm building it together with a friend.",
+};
+
+export const EXPERIENCE = [
   {
     period: 'Jun 2024 — Present',
     role: 'Senior Full Stack Developer',
     company: 'UniqueSide.io',
     description:
-      'Own client projects end to end — requirements, architecture, build, deploy, and ongoing maintenance. Built the audio-generation pipeline for Screenplayer.ai (ElevenLabs AI voices), the AI report-generation service for ValidateMySaaS (agent-style LLM workflow), and multilingual translation features for Vaga.ai.',
+      'Own multiple client projects end to end: requirements, feasibility, timelines, tech stack, MVP build, deployment, and ongoing maintenance. Manage production infrastructure on Render, Supabase, and AWS. Selected projects:',
+    highlights: [
+      {
+        name: 'Screenplayer.ai',
+        text: 'backend audio-generation pipeline that parses screenplays and generates full audio readings with ElevenLabs AI voices.',
+      },
+      {
+        name: 'ValidateMySaaS',
+        text: 'backend APIs and an agent-style LLM workflow producing structured competitor analysis reports for SaaS founders.',
+      },
+      {
+        name: 'Vaga.ai',
+        text: 'LLM-based translation of PDFs, HTML pages, and other formats while preserving structure.',
+      },
+    ],
     tech: ['TypeScript', 'Node.js', 'Next.js', 'PostgreSQL', 'AWS', 'Python', 'LLMs', 'ElevenLabs'],
-    type: 'job',
   },
   {
     period: 'May 2021 — May 2024',
@@ -66,56 +95,65 @@ export const WORK_ITEMS = [
     description:
       'Primary developer on Lissun (lissun.app), an online mental-health platform. Built therapy session booking, one-to-one chat, video-call sessions, content modules, and admin panel. Designed the PostgreSQL schema and API architecture. Also built Sunshine, a child-focused product on the same system. Mentored junior developers and set up CI/CD pipelines.',
     tech: ['Next.js', 'Node.js', 'PostgreSQL', 'Angular', 'AWS'],
-    type: 'job',
   },
   {
     period: 'Oct 2020 — Apr 2021',
     role: 'Associate Software Engineer',
     company: 'Knitter',
     description:
-      'Django backend development — REST API design, query optimisation, and Redis caching. Improved slow API endpoints and built a proof-of-concept for real-time chat integration.',
+      'Django backend development: REST API design, query optimisation, and Redis caching. Improved slow API endpoints and built a proof-of-concept for real-time chat integration.',
     tech: ['Python', 'Django', 'PostgreSQL', 'Redis'],
-    type: 'job',
+  },
+];
+
+export const SIDE_PROJECTS = [
+  {
+    name: 'FocusWall',
+    meta: '2026',
+    description:
+      'Chrome extension that blocks distracting websites and makes unblocking a decision instead of a reflex: timed breaks that re-lock, blocking hours, and an optional PIN. No account and no server; everything stays on the device.',
+    tech: ['Chrome Extension'],
+    link: {
+      label: 'Chrome Web Store',
+      href: 'https://chromewebstore.google.com/detail/focuswall/loedhnjlfpkpafhmlhndkooapcaljbfo',
+    },
   },
   {
-    period: '2025',
-    role: 'Indie Developer',
-    company: 'MemePe',
+    name: 'MemePe',
+    meta: '2025',
     description:
-      'AI tool for creating brand-related memes. Designed, built, and deployed solo — including the LLM-based meme generation flow.',
-    tech: ['Next.js', 'TypeScript', 'LLMs'],
-    type: 'project',
-    status: 'discontinued',
+      'AI tool for creating brand-related memes. Designed, built, and deployed solo, including the LLM-based meme generation flow.',
+    tech: ['Next.js', 'TypeScript', 'AI/LLM'],
   },
   {
-    period: '2024',
-    role: 'Indie Developer',
-    company: 'BoringLead',
+    name: 'BoringLead',
+    meta: '2024',
     description:
-      'Lead-generation tool for finding professional emails from LinkedIn by job title, company, or location — with bulk search and CSV export. Built the full data pipeline and search backend. Generated $600+ in revenue.',
+      'Lead-generation tool: professional email lookup by job title, company, or location, with bulk search and CSV export. Generated $600+ in revenue.',
     tech: ['Next.js', 'TypeScript', 'Python', 'PostgreSQL'],
-    type: 'project',
-    status: 'discontinued',
   },
   {
-    period: '2024',
-    role: 'Indie Developer',
-    company: 'WeeklyAPI',
+    name: 'WeeklyAPI',
+    meta: '2024',
     description:
-      'Collection of 50+ free web tools — SEO checkers, image editors, and more — shipped on a single platform.',
+      'Collection of 50+ free web tools (SEO checkers, image editors, and more) shipped on a single platform.',
     tech: ['Next.js', 'TypeScript', 'Node.js'],
-    type: 'project',
-    status: 'discontinued',
   },
   {
-    period: '2019 — 2020',
-    role: 'Kaggle Competitor',
-    company: 'Kaggle',
+    name: 'MoneyFit.io',
+    meta: '2020 — 2021',
     description:
-      'Two Silver Medals, top 3% in both competitions (Rank 75 / 3,497 and Rank 88 / 3,614). Built custom model ensembles and feature engineering pipelines.',
+      'Multi-asset portfolio tracking and management platform covering mutual funds, stocks, crypto, fixed deposits, recurring deposits, gold, and silver, with real-time portfolio updates and no passwords asked for.',
+    tech: [],
+  },
+  {
+    name: 'Kaggle',
+    tag: 'Achievements',
+    meta: '2019 — 2020',
+    description:
+      'Two Silver Medals, top 3% in both: Data Science Bowl 2019 (Rank 75 / 3,497) and ASHRAE Great Energy Predictor III (Rank 88 / 3,614). Built custom model ensembles and feature engineering pipelines.',
     tech: ['Python', 'Machine Learning', 'Deep Learning'],
-    type: 'project',
-    link: 'https://www.kaggle.com/negi009',
+    link: { label: 'Kaggle profile', href: 'https://www.kaggle.com/negi009' },
   },
 ];
 
@@ -173,6 +211,12 @@ export const RESUME_DATA = {
     },
   ],
   projects: [
+    {
+      name: 'MarketingWhere',
+      tech: 'marketingwhere.com',
+      year: '2026 – Present',
+      description: 'Marketing tool for founders and indie hackers — finds the subreddits, Facebook groups, YouTube creators, and search terms that fit a product, then produces a weekly ranked list of actions with drafts to approve. Building it together with a friend.',
+    },
     {
       name: 'MemePe',
       tech: 'Next.js, TypeScript, AI/LLM',

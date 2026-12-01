@@ -3,7 +3,7 @@ import "../styles/globals.css";
 
 export const metadata = {
   title: 'Aditya Kumar — Senior Software Engineer',
-  description: 'Freelance backend and full-stack engineer building SaaS products end to end: APIs, databases, LLM integrations, and deployment.',
+  description: 'Backend-focused software engineer building SaaS products and AI applications end to end: APIs, databases, LLM integrations, and deployment.',
 };
 
 export default function RootLayout({ children }) {
