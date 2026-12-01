@@ -165,6 +165,18 @@ export default function MoonMissionGame() {
     fetchHighScore();
   }, []);
 
+  // Without Supabase there is no submit button, so persist the local high
+  // score as soon as a run ends (the end screens say "Score saved locally").
+  useEffect(() => {
+    if (gameState !== GAME_STATES.VICTORY && gameState !== GAME_STATES.GAME_OVER) return;
+    if (isSupabaseConfigured()) return;
+    const stored = parseInt(localStorage.getItem('moon_mission_high_score') || '0', 10);
+    if (score > stored) {
+      localStorage.setItem('moon_mission_high_score', score.toString());
+      setHighScore(score);
+    }
+  }, [gameState]);
+
   const fetchHighScore = async () => {
     if (!isSupabaseConfigured()) {
       // Leaderboard disabled - use local storage for high score

@@ -2,8 +2,8 @@ import React from 'react'
 import "../styles/globals.css";
 
 export const metadata = {
-  title: 'Aditya Kumar — Backend Engineer',
-  description: 'Senior backend engineer specializing in scalable APIs, distributed systems, and full-stack development.',
+  title: 'Aditya Kumar — Senior Software Engineer',
+  description: 'Freelance backend and full-stack engineer building SaaS products end to end: APIs, databases, LLM integrations, and deployment.',
 };
 
 export default function RootLayout({ children }) {

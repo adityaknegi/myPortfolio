@@ -85,7 +85,7 @@ export default function Hero({ sectionRef }) {
               className="text-base leading-relaxed max-w-md mb-8"
               style={{ color: 'var(--text-secondary)' }}
             >
-              Building SaaS products and helping businesses scale. Looking for exciting full-time opportunities to work on challenging problems.
+              Freelance backend and full-stack engineer. I build and ship SaaS products end to end for startups and founders, from API design to production.
             </motion.p>
 
             {/* Tech stack */}
@@ -190,10 +190,10 @@ export default function Hero({ sectionRef }) {
                   borderColor: 'var(--border)',
                 }}
               >
-                <p className="font-mono text-xs" style={{ color: 'var(--text-muted)' }}>Available for work</p>
+                <p className="font-mono text-xs" style={{ color: 'var(--text-muted)' }}>Availability</p>
                 <div className="flex items-center gap-1.5 mt-0.5">
                   <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: 'var(--accent)' }} />
-                  <p className="text-xs font-medium" style={{ color: 'var(--text-primary)' }}>Open to offers</p>
+                  <p className="text-xs font-medium" style={{ color: 'var(--text-primary)' }}>Open to freelance work</p>
                 </div>
               </div>
             </div>

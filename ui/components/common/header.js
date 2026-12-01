@@ -35,7 +35,7 @@ export default function Header({ sectionRefs, onResumeClick }) {
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 20);
-      const sections = ['contact', 'work', 'about', 'home'];
+      const sections = ['contact', 'experiments', 'work', 'about', 'home'];
       for (const id of sections) {
         const el = document.getElementById(id);
         if (el && el.getBoundingClientRect().top <= 100) {

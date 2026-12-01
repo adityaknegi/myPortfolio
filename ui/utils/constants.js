@@ -2,7 +2,40 @@ export const NAV_LINKS = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
   { label: 'Work', href: '#work' },
+  { label: 'Experiments', href: '#experiments' },
   { label: 'Contact', href: '#contact' },
+];
+
+// Interactive side projects that live on their own routes.
+export const EXPERIMENTS = [
+  {
+    title: 'Looking at the sky',
+    href: '/looking-at-sky',
+    description:
+      'Open your eyes to a night sky rendered in WebGL: a star dome with a Milky Way band, a glowing moon, shooting stars, and generated ambient sound.',
+    tech: ['Three.js', 'GLSL', 'Web Audio'],
+  },
+  {
+    title: 'Exploration',
+    href: '/exploration',
+    description:
+      'A warp-speed starfield you can steer. Scroll to change speed, double-tap to boost.',
+    tech: ['Three.js', 'React Three Fiber'],
+  },
+  {
+    title: 'Moon Mission',
+    href: '/moon-mission',
+    description:
+      'Fly from Earth to the Moon and back, dodging debris across four difficulty levels, with a leaderboard.',
+    tech: ['Canvas 2D', 'Supabase'],
+  },
+  {
+    title: 'Survival Arena',
+    href: '/survival-arena',
+    description:
+      'Top-down arena survival: dodge hazards, collect fruit, chain combos, and pick from eight characters.',
+    tech: ['Canvas 2D', 'Supabase'],
+  },
 ];
 
 export const SOCIAL_LINKS = [

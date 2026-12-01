@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { motion } from 'framer-motion';
 import SkyScene from './SkyScene';
+import BackHome from '../common/BackHome';
 import { unlockAudio, playWhoosh, playChime } from './audio';
 
 const CLOSED_HOLD_MS = 500;
@@ -169,15 +170,12 @@ export default function SkyView() {
         </button>
       )}
 
-      <div className="pointer-events-none absolute left-6 top-6">
-        <span
-          className={`font-mono text-[11px] uppercase tracking-[0.3em] text-white/30 transition-opacity duration-1000 ${
-            phase === 'active' ? 'opacity-100' : 'opacity-0'
-          }`}
-        >
-          /looking-at-sky
-        </span>
-      </div>
+      <BackHome
+        label="/looking-at-sky"
+        className={`transition-opacity duration-1000 ${
+          phase === 'active' || phase === 'ended' ? 'opacity-100' : 'opacity-0'
+        }`}
+      />
     </div>
   );
 }

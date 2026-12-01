@@ -60,7 +60,7 @@ export default function Contact({ sectionRef }) {
             Let's work together
           </h2>
           <p className="text-base leading-relaxed max-w-md mb-16" style={{ color: 'var(--text-secondary)' }}>
-            Looking for a full-time role. Reach out — I respond within 24 hours.
+            Available for freelance and contract projects. Reach out — I respond within 24 hours.
           </p>
         </motion.div>
 
@@ -105,7 +105,7 @@ export default function Contact({ sectionRef }) {
               </p>
               <div className="flex items-center gap-2.5">
                 <span className="w-1.5 h-1.5 rounded-full shrink-0 animate-pulse" style={{ background: 'var(--accent)' }} />
-                <span className="text-sm" style={{ color: 'var(--text-secondary)' }}>Open to full-time roles</span>
+                <span className="text-sm" style={{ color: 'var(--text-secondary)' }}>Open to freelance and contract work</span>
               </div>
             </div>
 

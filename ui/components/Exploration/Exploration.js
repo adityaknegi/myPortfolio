@@ -3,6 +3,7 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { Canvas } from '@react-three/fiber';
 import Scene from './Scene';
+import BackHome from '../common/BackHome';
 
 const IDLE_SPEED = 0.6;
 const MIN_SPEED = 0.15;
@@ -71,11 +72,7 @@ export default function Exploration() {
         </p>
       </div>
 
-      <div className="pointer-events-none absolute left-6 top-6">
-        <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-white/30">
-          /exploration
-        </span>
-      </div>
+      <BackHome label="/exploration" />
     </div>
   );
 }

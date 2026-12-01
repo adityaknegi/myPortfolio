@@ -4,14 +4,45 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 
-export default function Leaderboard({ onClose }) {
+// Per-table display config so the same modal serves both games.
+const TABLES = {
+  moon_mission_scores: {
+    emptyHint: 'Be the first to complete the mission.',
+    completedFilter: true,
+    stats: (s) => [
+      `🚀 ${(s.distance ?? 0).toLocaleString()} km`,
+      `✨ ${s.obstacles_avoided ?? 0} avoided`,
+      s.time_taken ? `⏱️ ${formatTime(s.time_taken)}` : null,
+    ],
+  },
+  arena_survival_leaderboard: {
+    emptyHint: 'Be the first to survive the arena.',
+    completedFilter: false,
+    stats: (s) => [
+      `⏱️ ${formatTime(Math.floor(s.survival_time ?? 0))} survived`,
+      `🍎 ${s.fruits_collected ?? 0} fruits`,
+      `🔥 ${s.max_combo ?? 0} max combo`,
+      s.difficulty_reached ? `🏟️ ${s.difficulty_reached}` : null,
+    ],
+  },
+};
+
+function formatTime(seconds) {
+  if (!seconds) return 'N/A';
+  const mins = Math.floor(seconds / 60);
+  const secs = seconds % 60;
+  return `${mins}:${secs.toString().padStart(2, '0')}`;
+}
+
+export default function Leaderboard({ onClose, tableName = 'moon_mission_scores' }) {
+  const table = TABLES[tableName] || TABLES.moon_mission_scores;
   const [scores, setScores] = useState([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState('all'); // all, completed, today
 
   useEffect(() => {
     fetchScores();
-  }, [filter]);
+  }, [filter, tableName]);
 
   const fetchScores = async () => {
     setLoading(true);
@@ -24,12 +55,12 @@ export default function Leaderboard({ onClose }) {
 
     try {
       let query = supabase
-        .from('moon_mission_scores')
+        .from(tableName)
         .select('*')
         .order('score', { ascending: false })
         .limit(20);
 
-      if (filter === 'completed') {
+      if (filter === 'completed' && table.completedFilter) {
         query = query.eq('mission_completed', true);
       } else if (filter === 'today') {
         const today = new Date();
@@ -47,13 +78,6 @@ export default function Leaderboard({ onClose }) {
     } finally {
       setLoading(false);
     }
-  };
-
-  const formatTime = (seconds) => {
-    if (!seconds) return 'N/A';
-    const mins = Math.floor(seconds / 60);
-    const secs = seconds % 60;
-    return `${mins}:${secs.toString().padStart(2, '0')}`;
   };
 
   const formatDate = (dateString) => {
@@ -123,16 +147,18 @@ export default function Leaderboard({ onClose }) {
             >
               All Time
             </button>
-            <button
-              onClick={() => setFilter('completed')}
-              className={`px-4 py-2 rounded-lg font-semibold transition-all ${
-                filter === 'completed'
-                  ? 'bg-white text-blue-600'
-                  : 'bg-white/20 text-white hover:bg-white/30'
-              }`}
-            >
-              Completed Only
-            </button>
+            {table.completedFilter && (
+              <button
+                onClick={() => setFilter('completed')}
+                className={`px-4 py-2 rounded-lg font-semibold transition-all ${
+                  filter === 'completed'
+                    ? 'bg-white text-blue-600'
+                    : 'bg-white/20 text-white hover:bg-white/30'
+                }`}
+              >
+                Completed Only
+              </button>
+            )}
             <button
               onClick={() => setFilter('today')}
               className={`px-4 py-2 rounded-lg font-semibold transition-all ${
@@ -156,7 +182,7 @@ export default function Leaderboard({ onClose }) {
           ) : scores.length === 0 ? (
             <div className="text-center py-12 text-gray-400">
               <p className="text-xl">No scores yet!</p>
-              <p className="mt-2">Be the first to complete the mission.</p>
+              <p className="mt-2">{table.emptyHint}</p>
             </div>
           ) : (
             <div className="space-y-3">
@@ -197,11 +223,9 @@ export default function Leaderboard({ onClose }) {
                         {score.score.toLocaleString()}
                       </div>
                       <div className="text-xs text-gray-400 space-y-0.5">
-                        <div>🚀 {score.distance.toLocaleString()} km</div>
-                        <div>✨ {score.obstacles_avoided} avoided</div>
-                        {score.time_taken && (
-                          <div>⏱️ {formatTime(score.time_taken)}</div>
-                        )}
+                        {table.stats(score).filter(Boolean).map((line) => (
+                          <div key={line}>{line}</div>
+                        ))}
                       </div>
                     </div>
                   </div>

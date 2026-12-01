@@ -63,7 +63,10 @@ body {
 
 /* ── Print / PDF ──────────────────────────────── */
 @media print {
-  body > * { display: none !important; }
+  /* Hide everything except the resume; visibility (not display) so the
+     nested #resume-content can still be shown inside hidden ancestors. */
+  body * { visibility: hidden !important; }
+  #resume-content, #resume-content * { visibility: visible !important; }
   #resume-content {
     display: block !important;
     position: fixed !important;

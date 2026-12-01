@@ -237,6 +237,17 @@ export default function ArenaSurvivalGame() {
 
   const gameLoopRef = useRef(null);
   const startTimeRef = useRef(null);
+  const pausedAtRef = useRef(null);
+
+  // Keep the survival clock from running while paused.
+  useEffect(() => {
+    if (gameState === GAME_STATES.PAUSED) {
+      pausedAtRef.current = Date.now();
+    } else if (gameState === GAME_STATES.PLAYING && pausedAtRef.current) {
+      startTimeRef.current += Date.now() - pausedAtRef.current;
+      pausedAtRef.current = null;
+    }
+  }, [gameState]);
   const lastSpawnRef = useRef(0);
   const lastGroupSpawnRef = useRef(0);
   const comboTimerRef = useRef(null);
@@ -318,6 +329,12 @@ export default function ArenaSurvivalGame() {
   // Keyboard controls
   useEffect(() => {
     const handleKeyDown = (e) => {
+      // Space toggles pause in both directions; other keys only matter while playing.
+      if (e.code === 'Space' && gameState === GAME_STATES.PAUSED) {
+        e.preventDefault();
+        setGameState(GAME_STATES.PLAYING);
+        return;
+      }
       if (gameState !== GAME_STATES.PLAYING) return;
 
       if (e.code === 'ArrowUp' || e.code === 'KeyW') {
@@ -334,11 +351,7 @@ export default function ArenaSurvivalGame() {
         setKeysPressed(prev => ({ ...prev, right: true }));
       } else if (e.code === 'Space') {
         e.preventDefault();
-        if (gameState === GAME_STATES.PAUSED) {
-          setGameState(GAME_STATES.PLAYING);
-        } else {
-          setGameState(GAME_STATES.PAUSED);
-        }
+        setGameState(GAME_STATES.PAUSED);
       }
     };
 

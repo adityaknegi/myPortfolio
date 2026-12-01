@@ -22,6 +22,21 @@ module.exports = {
 		},
 		backgroundImage: {
 		},
+
+		screens: {
+			'xs': '320px',
+			'2xs':'360px',
+			'sm': '640px',
+			'md': '768px',
+			'lg': '1024px',
+			'2lg': '1200px',
+			'xl': '1280px',
+			'2xl': '1536px',
+		},
+
+		extend: {
+		// Custom colours extend (not replace) Tailwind's default palette so
+		// gray-*/purple-*/blue-* etc. keep working in the game pages.
 		colors: {
 			primary : {
 				"lightBlue":'#ADD8E6',
@@ -57,24 +72,7 @@ module.exports = {
 			success: {
 				100: '#29823B'
 			},
-			white: '#ffffff',
-			black: '#000000',
-			transparent: 'transparent',
-			current: 'currentColor',
 		},
-
-		screens: {
-			'xs': '320px',
-			'2xs':'360px',
-			'sm': '640px',
-			'md': '768px',
-			'lg': '1024px',
-			'2lg': '1200px',
-			'xl': '1280px',
-			'2xl': '1536px',
-		},
-
-		extend: {
 			gridTemplateColumns : () => ({
 				'250': 'repeat(auto-fill, minmax(270px, 1fr))',
 			}),
